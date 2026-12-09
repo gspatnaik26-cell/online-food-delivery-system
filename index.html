@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Delivery System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🍴</span>
+                <h2>Foodie<span>Express</span></h2>
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav>
+                <a href="#" class="active">
+                    <span>🏠</span> Dashboard
+                </a>
+                <a href="#restaurants">
+                    <span>🍽️</span> Restaurants
+                </a>
+                <a href="#categories">
+                    <span>📂</span> Categories
+                </a>
+                <a href="#about">
+                    <span>ℹ️</span> About
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-box">
+                    <span>💡</span>
+                    <h4>Need Help?</h4>
+                    <p>Explore restaurants and their locations.</p>
+                </div>
+                <p class="copyright">© 2026 Foodie Express</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <p class="welcome">Welcome back!</p>
+                    <h3>Food Delivery Dashboard</h3>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">👨‍🎓</div>
+                    <div>
+                        <h4>Student User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="hero">
+                <div>
+                    <span class="hero-tag">FOOD DELIVERY SYSTEM</span>
+                    <h1>Discover Great Food<br>Near You!</h1>
+                    <p>
+                        Explore restaurants, check food categories
+                        and find your favourite food destinations.
+                    </p>
+                    <a href="#restaurants" class="hero-btn">
+                        Explore Restaurants →
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&auto=format&fit=crop"
+                        alt="Delicious food"
+                    >
+</div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon orange">🍽️</div>
+                    <div>
+                        <p>Total Restaurants</p>
+                        <h2 id="totalRestaurants">05</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">🥗</div>
+                    <div>
+                        <p>Food Categories</p>
+                        <h2 id="totalCategories">05</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📍</div>
+                    <div>
+                        <p>Available Locations</p>
+                        <h2 id="totalLocations">05</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Restaurants -->
+            <section class="restaurant-section" id="restaurants">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Available Restaurants</h2>
+                        <p>Browse restaurants and their details.</p>
+                    </div>
+
+                    <button id="loadBtn" onclick="loadRestaurants()">
+                        ⟳ Load Restaurants
+                    </button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search restaurant..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="South Indian">South Indian</option>
+                        <option value="North Indian">North Indian</option>
+                        <option value="Fast Food">Fast Food</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="Vegetarian">Vegetarian</option>
+                    </select>
+                </div>
+
+                <div id="restaurantContainer" class="restaurant-grid">
+                    <div class="empty-message">
+                        <span>🍽️</span>
+                        <h3>Ready to Explore?</h3>
+                        <p>Click the Load Restaurants button to display restaurant details.</p>
+                    </div>
+                </div>
+
+                <p id="statusMessage" class="status-message"></p>
+
+            </section>
+
+            <!-- Categories -->
+            <section class="category-section" id="categories">
+                <div class="section-header">
+                    <div>
+                        <h2>Popular Food Categories</h2>
+                        <p>Explore different types of cuisines.</p>
+                    </div>
+                </div>
+
+                
+                <div class="category-grid">
+
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=300&auto=format&fit=crop" alt="South Indian food">
+                        <p>South Indian</p>
+                    </div>
+
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&auto=format&fit=crop" alt="North Indian food">
+                        <p>North Indian</p>
+                    </div>
+
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=300&auto=format&fit=crop" alt="Fast food">
+                        <p>Fast Food</p>
+                    </div>
+
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=300&auto=format&fit=crop" alt="Chinese food">
+                        <p>Chinese</p>
+                    </div>
+
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&auto=format&fit=crop" alt="Vegetarian food">
+                        <p>Vegetarian</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- About -->
+            <section class="about-section" id="about">
+                <h2>About Foodie Express</h2>
+                <p>
+                    Foodie Express is a simple online food delivery
+                    information system developed using HTML, CSS
+                    and JavaScript. It uses the Fetch API to retrieve
+                    restaurant information from a JSON file and
+                    dynamically displays the details on the webpage.
+                </p>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <p>© 2026 Foodie Express | Online Food Delivery System</p>
+                <p>Developed using HTML, CSS & JavaScript</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
